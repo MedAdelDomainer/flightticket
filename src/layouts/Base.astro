@@ -1,0 +1,128 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site.js';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: object[];
+  ogType?: string;
+  noindex?: boolean;
+}
+const { title, description, schema = [], ogType = 'website', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogImage = new URL('/og-image.png', SITE.url).href;
+const fullTitle = title.includes('FlightTicket') ? title : `${title} | FlightTicket.co.uk`;
+const baseSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: `${SITE.url}/`, logo: `${SITE.url}/favicon.svg`, email: SITE.email },
+    { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-GB', publisher: { '@id': `${SITE.url}/#org` } },
+    ...schema,
+  ],
+};
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex ? <meta name="robots" content="noindex, follow"> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">}
+<link rel="alternate" hreflang="en-GB" href={canonical}>
+<link rel="alternate" hreflang="x-default" href={canonical}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b2545">
+<meta property="og:site_name" content={SITE.name}>
+<meta property="og:type" content={ogType}>
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={fullTitle}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+<link rel="preconnect" href="https://emrld.ltd" crossorigin>
+<script type="application/ld+json" set:html={JSON.stringify(baseSchema)} />
+<script is:inline data-noptimize="1" data-cfasync="false" data-no-defer="1">
+  (function () {
+    var script = document.createElement("script");
+    script.async = 1;
+    script.setAttribute("data-cmp-ab", "2");
+    script.src = 'https://emrld.ltd/NjEyMzA0.js?t=612304';
+    document.head.appendChild(script);
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="FlightTicket.co.uk home">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffb37a" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+      <span class="lt">FlightTicket<span>.co.uk</span></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="/flights/">Flights</a></li>
+        <li><a href="/flights-from/">From UK airports</a></li>
+        <li><a href="/flights-to/">Destinations</a></li>
+        <li><a href="/guides/">Travel guides</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <slot />
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>FlightTicket.co.uk</h2>
+        <p>Compare cheap flight tickets from UK airports. We search hundreds of airlines and travel agents so you can find the best fare, then book directly with the provider you choose.</p>
+      </div>
+      <div>
+        <h2>Popular</h2>
+        <ul>
+          <li><a href="/flights/london-to-alicante/">London to Alicante</a></li>
+          <li><a href="/flights/manchester-to-tenerife/">Manchester to Tenerife</a></li>
+          <li><a href="/flights/london-to-new-york/">London to New York</a></li>
+          <li><a href="/flights/london-to-dubai/">London to Dubai</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/guides/flight-delay-compensation-uk261/">Flight delay compensation</a></li>
+          <li><a href="/guides/when-to-book-cheap-flights/">When to book flights</a></li>
+          <li><a href="/guides/london-airports-compared/">London airports compared</a></li>
+          <li><a href="/guides/travel-esim/">Travel eSIM guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About</h2>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/cookies/">Cookie policy</a></li>
+          <li><a href="/terms/">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© {year} FlightTicket.co.uk. We are an independent flight comparison site and earn a commission from some partners when you book, at no extra cost to you. Prices shown are indicative, found by travellers in recent days, and can change at any time.</p>
+  </div>
+</footer>
+<script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: SITE.cfBeaconToken })}></script>
+</body>
+</html>

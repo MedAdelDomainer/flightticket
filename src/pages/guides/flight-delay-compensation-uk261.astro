@@ -1,0 +1,50 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { PARTNERS } from '../../data/site.js';
+const faq = [
+  { q: 'How much compensation can I get for a delayed flight from the UK?', a: 'Under UK261 you may be entitled to £220 for flights up to 1,500 km, £350 for flights of 1,500 to 3,500 km, and £520 for longer flights delayed by four hours or more (£260 if the long-haul delay is between three and four hours), per passenger.' },
+  { q: 'How long do I have to claim?', a: 'Claims are generally brought within six years in England and Wales and five years in Scotland, so you can often still claim for older flights.' },
+  { q: 'Do I need a claims company?', a: 'No. You can claim directly from the airline for free. A claims company such as AirHelp or Compensair handles the process for you and takes a share of the compensation only if the claim succeeds.' },
+  { q: 'Does UK261 apply to every flight?', a: 'It covers flights departing from a UK airport on any airline, and flights arriving in the UK on a UK or EU airline. Other flights may be covered by EU261 or by local rules.' },
+];
+---
+<Guide slug="flight-delay-compensation-uk261" title="Flight delay compensation UK261: how much you can claim" h1="Flight delay compensation under UK261" description="Delayed or cancelled flight from the UK? Under UK261 you may be owed £220, £350 or £520 per passenger. Amounts, eligibility, time limits and how to claim." lead="If your flight arrives three hours or more late, or is cancelled at short notice, you may be owed a fixed cash payment of up to £520 per passenger — whatever you paid for the ticket." faq={faq}>
+  <h2>What is UK261?</h2>
+  <p>UK261 is the UK version of the European passenger-rights regulation EC 261/2004, kept in British law after Brexit. It sets fixed compensation for long delays, short-notice cancellations and denied boarding, as well as a “right to care” (meals, refreshments and, if needed, a hotel) while you wait.</p>
+
+  <h2>Which flights are covered?</h2>
+  <ul>
+    <li>All flights <strong>departing from a UK airport</strong>, whatever the airline.</li>
+    <li>Flights <strong>arriving in the UK</strong> when the airline is a UK or EU carrier.</li>
+  </ul>
+  <p>Every route on FlightTicket.co.uk departs from a UK airport, so UK261 applies to all of them.</p>
+
+  <h2>How much compensation?</h2>
+  <table class="facts">
+    <tbody>
+      <tr><th scope="row">Up to 1,500 km (e.g. London–Amsterdam, Manchester–Dublin)</th><td><strong>£220</strong> for a delay of 3 hours or more at arrival</td></tr>
+      <tr><th scope="row">1,500 to 3,500 km (e.g. London–Tenerife, Manchester–Antalya)</th><td><strong>£350</strong> for a delay of 3 hours or more</td></tr>
+      <tr><th scope="row">Over 3,500 km (e.g. London–New York, Manchester–Dubai)</th><td><strong>£520</strong> for a delay of 4 hours or more, or <strong>£260</strong> for 3 to 4 hours</td></tr>
+    </tbody>
+  </table>
+  <p>The amounts are per passenger and do not depend on the price of your ticket. The delay is measured at arrival, when at least one aircraft door is opened.</p>
+
+  <h2>When the airline does not have to pay</h2>
+  <p>Compensation is not due when the delay or cancellation was caused by <strong>extraordinary circumstances</strong> that could not have been avoided, such as severe weather, air traffic control restrictions or security risks. Technical faults and staffing problems are usually considered within the airline’s control. The right to care still applies in extraordinary circumstances.</p>
+
+  <h2>Cancelled flights</h2>
+  <p>If your flight is cancelled less than 14 days before departure, you can choose between a refund and an alternative flight, and you may also be owed compensation. The amount can be reduced if the airline re-routes you on a flight arriving close to your original schedule.</p>
+
+  <h2>How to claim</h2>
+  <ol>
+    <li>Keep your booking confirmation, boarding pass and any receipts for food or accommodation.</li>
+    <li>Note the actual arrival time and the reason given for the delay.</li>
+    <li>Claim directly from the airline using its online claim form — this is free.</li>
+    <li>If the airline refuses, you can escalate to its alternative dispute resolution (ADR) scheme or the Civil Aviation Authority.</li>
+  </ol>
+  <div class="callout">
+    <p><strong>Prefer someone else to handle it?</strong> Claims companies check your eligibility, deal with the airline and take a fee only if they win.</p>
+    <p><a class="btn" href={PARTNERS.airhelp.url} rel="sponsored nofollow noopener" target="_blank">Check your flight with AirHelp</a> <a class="btn ghost" href={PARTNERS.compensair.url} rel="sponsored nofollow noopener" target="_blank">Claim with Compensair</a></p>
+  </div>
+  <p class="note">This guide is general information, not legal advice. Check the <a href="https://www.caa.co.uk/passengers/resolving-travel-problems/delays-and-cancellations/" rel="noopener">Civil Aviation Authority</a> for official guidance.</p>
+</Guide>

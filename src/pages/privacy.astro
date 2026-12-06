@@ -1,0 +1,19 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../data/site.js';
+---
+<Page title="Privacy policy" h1="Privacy policy" description="How FlightTicket.co.uk collects and uses personal data, in line with the UK GDPR.">
+  <p>This policy explains how FlightTicket.co.uk (“we”, “us”) handles personal data when you use this website. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <h2>Data we collect</h2>
+  <ul>
+    <li><strong>Contact form:</strong> your name, email address and message, used only to reply to you. Messages are delivered through our form provider Web3Forms.</li>
+    <li><strong>Audience measurement:</strong> we use Cloudflare Web Analytics, which does not use cookies or collect personal data to identify you, to count visits and page views.</li>
+    <li><strong>Affiliate tracking:</strong> when you click a partner link, the partner and the Travelpayouts network record the click so that bookings can be attributed to us. See our <a href="/cookies/">cookie policy</a>.</li>
+  </ul>
+  <h2>Searches and bookings</h2>
+  <p>Flight searches are processed by our search partner, and bookings are made directly with airlines and travel agents. Their own privacy policies apply to any data you give them.</p>
+  <h2>Legal basis and retention</h2>
+  <p>We process contact-form data on the basis of our legitimate interest in answering your request, and keep it only as long as needed to deal with it, normally no more than 12 months.</p>
+  <h2>Your rights</h2>
+  <p>Under the UK GDPR you can ask to access, correct or delete your personal data, or object to its use, by emailing us. You can also complain to the Information Commissioner’s Office (<a href="https://ico.org.uk/" rel="noopener">ico.org.uk</a>).</p>
+</Page>

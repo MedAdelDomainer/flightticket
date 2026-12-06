@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { ORIGINS } from '../../data/places.js';
+---
+<Base title="Flights from UK airports" description="Find cheap flights from London, Manchester, Birmingham, Edinburgh, Glasgow, Bristol, Newcastle and Liverpool, with airport guides and the best-value routes.">
+  <section class="hero"><div class="wrap">
+    <Crumbs items={[['Home', '/'], ['From UK airports']]} />
+    <h1>Flights from UK airports</h1>
+    <p class="lead">Pick your departure city to see the most popular routes, recent fares and tips for saving money from your local airport.</p>
+  </div></section>
+  <section><div class="wrap grid g4">
+    {ORIGINS.map((o) => <a class="card link" href={`/flights-from/${o.slug}/`}><h3>Flights from {o.name}</h3><p class="note">{o.airports.map((a) => a[1]).join(' · ')}</p></a>)}
+  </div></section>
+</Base>

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+const guides = [
+  ['flight-delay-compensation-uk261', 'Flight delay compensation (UK261)', 'How much you can claim when your flight from the UK is delayed or cancelled, and how to claim.'],
+  ['when-to-book-cheap-flights', 'When to book cheap flights', 'Practical rules for booking at the right time and paying less for your ticket.'],
+  ['london-airports-compared', 'London airports compared', 'Heathrow, Gatwick, Stansted, Luton, London City and Southend: which one should you fly from?'],
+  ['travel-esim', 'Travel eSIM guide', 'How a travel eSIM works and how it helps you avoid roaming charges abroad.'],
+];
+---
+<Base title="Travel guides for UK flyers" description="Practical guides for UK travellers: flight delay compensation, when to book cheap flights, London airports compared and travel eSIMs.">
+  <section class="hero"><div class="wrap">
+    <Crumbs items={[['Home', '/'], ['Travel guides']]} />
+    <h1>Travel guides</h1>
+    <p class="lead">Clear, practical advice to help you pay less for flights and travel with fewer surprises.</p>
+  </div></section>
+  <section><div class="wrap grid g2">
+    {guides.map(([s, t, d]) => <a class="card link" href={`/guides/${s}/`}><h2>{t}</h2><p>{d}</p></a>)}
+  </div></section>
+</Base>

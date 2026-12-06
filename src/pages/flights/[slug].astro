@@ -1,0 +1,198 @@
+---
+import Base from '../../layouts/Base.astro';
+import SearchForm from '../../components/SearchForm.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Faq from '../../components/Faq.astro';
+import Partners from '../../components/Partners.astro';
+import { ROUTES, estHours, fmtHours, uk261 } from '../../data/places.js';
+import { SITE, searchLink, defaultDates } from '../../data/site.js';
+import { routeData, airlineName, monthName, shortMonth, fmtDate, gbp, listJoin, minutesToText, updated } from '../../data/helpers.js';
+
+export function getStaticPaths() {
+  return ROUTES.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props;
+const { origin: O, dest: D, km } = r;
+const data = routeData(r.slug);
+const comp = uk261(km);
+const miles = Math.round(km * 0.621371);
+const flightTime = data.directMinutes ? minutesToText(data.directMinutes) : `around ${fmtHours(estHours(km))}`;
+const directNames = data.directAirlines.map(airlineName);
+const allNames = data.airlines.map(airlineName);
+const months = data.months.filter((m) => m.price);
+const cheapestMonth = months.length ? months.reduce((a, b) => (b.price < a.price ? b : a)) : null;
+const maxMonth = months.length ? Math.max(...months.map((m) => m.price)) : 0;
+const [dd1, dd2] = defaultDates();
+const mainLink = data.deals[0]
+  ? searchLink(O.code, D.code, data.deals[0].departure_at, data.deals[0].return_at)
+  : searchLink(O.code, D.code, dd1, dd2);
+const isLondon = O.code === 'LON';
+
+const title = `Cheap flights from ${O.name} to ${D.name}${data.minPrice ? ` from ${gbp(data.minPrice)}` : ''}`;
+const description = `Compare cheap flights from ${O.name} to ${D.name} (${O.code}–${D.code}).${data.minPrice ? ` Fares found from ${gbp(data.minPrice)}.` : ''} Flight time ${flightTime}${directNames.length ? `, direct with ${listJoin(directNames.slice(0, 3))}` : ''}. Find the cheapest dates and book with the best provider.`;
+
+const faq = [
+  {
+    q: `How long is the flight from ${O.name} to ${D.name}?`,
+    a: data.directMinutes
+      ? `A direct flight from ${O.name} to ${D.name} takes about ${minutesToText(data.directMinutes)}. The distance is roughly ${km.toLocaleString('en-GB')} km (${miles.toLocaleString('en-GB')} miles). Flights with a connection take longer, depending on the stopover.`
+      : `The distance between ${O.name} and ${D.name} is roughly ${km.toLocaleString('en-GB')} km (${miles.toLocaleString('en-GB')} miles), which means a flying time of ${flightTime} on a direct flight. Itineraries with a connection take longer.`,
+  },
+  {
+    q: `Are there direct flights from ${O.name} to ${D.name}?`,
+    a: directNames.length
+      ? `Yes. Recent searches found direct flights operated by ${listJoin(directNames)}. Schedules can be seasonal, so check the dates you need in the search.`
+      : `Our latest price data did not include direct fares on this route, so you may need a connection, or direct flights may only run in some seasons. Run a search for your dates to see every option available.`,
+  },
+  {
+    q: `What is the cheapest month to fly from ${O.name} to ${D.name}?`,
+    a: cheapestMonth
+      ? `Based on prices found by travellers in recent days, ${monthName(cheapestMonth.month)} currently has the lowest fare we have seen, from ${gbp(cheapestMonth.price)}. Prices change daily, so compare several dates before booking.`
+      : `Fares are usually lowest outside school holidays and peak summer. The best season to visit ${D.name} is ${D.best.charAt(0).toLowerCase() + D.best.slice(1)}`,
+  },
+  {
+    q: `Which airports can I use?`,
+    a: `${isLondon ? `From London you can fly from ${listJoin(O.airports.map(([n, c]) => `${n} (${c})`))}` : `You fly from ${listJoin(O.airports.map(([n, c]) => `${n} (${c})`))}`}, and arrive at ${listJoin(D.airports.map(([n, c]) => `${n} (${c})`))}${D.airports.length > 1 ? ', depending on the airline' : ''}.`,
+  },
+  {
+    q: `How much compensation can I claim if my ${O.name}–${D.name} flight is delayed?`,
+    a: `This route is ${comp.band} long, so under UK261 you may be entitled to ${comp.amount} per passenger ${comp.note}, unless the delay was caused by extraordinary circumstances such as severe weather.`,
+  },
+];
+
+const schema = [
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Flights', item: `${SITE.url}/flights/` },
+    { '@type': 'ListItem', position: 3, name: `${O.name} to ${D.name}`, item: `${SITE.url}/flights/${r.slug}/` },
+  ] },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+
+const fromSameOrigin = ROUTES.filter((x) => x.origin.slug === O.slug && x.slug !== r.slug);
+const toSameDest = ROUTES.filter((x) => x.dest.slug === D.slug && x.slug !== r.slug);
+---
+<Base title={title} description={description} schema={schema}>
+  <section class="hero">
+    <div class="wrap">
+      <Crumbs items={[['Home', '/'], ['Flights', '/flights/'], [`${O.name} to ${D.name}`]]} />
+      <h1>Cheap flights from {O.name} to {D.name}</h1>
+      <p class="lead">
+        Compare fares from {O.name}{isLondon ? ' (all airports)' : ''} to {D.name}, {D.country}{data.minPrice ? <> — recently found from <strong>{gbp(data.minPrice)}</strong></> : null}. We search hundreds of airlines and travel agents so you can book the cheapest ticket directly with the provider.
+      </p>
+      <SearchForm origin={O.code} dest={D.code} />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid g2">
+      <div>
+        <h2>{O.name} to {D.name}: key facts</h2>
+        <table class="facts">
+          <tbody>
+            <tr><th scope="row">Distance</th><td>About {km.toLocaleString('en-GB')} km ({miles.toLocaleString('en-GB')} miles)</td></tr>
+            <tr><th scope="row">Flight time</th><td>{data.directMinutes ? `${flightTime} direct` : `${flightTime} direct (estimate)`}</td></tr>
+            <tr><th scope="row">Departure {O.airports.length > 1 ? 'airports' : 'airport'}</th><td>{O.airports.map(([n, c]) => `${n} (${c})`).join(', ')}</td></tr>
+            <tr><th scope="row">Arrival {D.airports.length > 1 ? 'airports' : 'airport'}</th><td>{D.airports.map(([n, c]) => `${n} (${c})`).join(', ')}</td></tr>
+            <tr><th scope="row">Direct airlines</th><td>{directNames.length ? directNames.join(', ') : 'Not found in our latest data — connections available'}</td></tr>
+            {cheapestMonth && <tr><th scope="row">Cheapest month seen</th><td>{monthName(cheapestMonth.month)}, from {gbp(cheapestMonth.price)}</td></tr>}
+            <tr><th scope="row">Time difference</th><td>{D.tz}</td></tr>
+            <tr><th scope="row">Currency</th><td>{D.currency}</td></tr>
+            <tr><th scope="row">UK261 delay compensation</th><td>{comp.amount} per passenger {comp.note}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Cheapest dates found</h2>
+        {data.deals.length ? (
+          <div class="table-wrap">
+            <table class="deals">
+              <thead><tr><th>Depart</th><th>Return</th><th>Airline</th><th>Stops</th><th>Price</th><th><span class="skip">Book</span></th></tr></thead>
+              <tbody>
+                {data.deals.map((t) => (
+                  <tr>
+                    <td>{fmtDate(t.departure_at)}</td>
+                    <td>{t.return_at ? fmtDate(t.return_at) : 'One way'}</td>
+                    <td>{airlineName(t.airline)}</td>
+                    <td>{t.transfers === 0 ? 'Direct' : t.transfers === 1 ? '1 stop' : t.transfers ? `${t.transfers} stops` : '—'}</td>
+                    <td class="p">{gbp(t.price)}</td>
+                    <td><a href={searchLink(O.code, D.code, t.departure_at, t.return_at)} rel="nofollow">Check</a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p>Live fares for this route load on the results page. Pick your dates above, or use the button below to see the cheapest options for the coming weeks.</p>
+        )}
+        <p class="note">Prices are per person{data.deals.some((t) => t.return_at) ? ' for the return trip' : ''}, found by travellers in recent days and cached{updated ? ` (updated ${updated})` : ''}. They are not guaranteed and can change at any time.</p>
+        <p><a class="btn" href={mainLink} rel="nofollow">See flights from {O.name} to {D.name}</a></p>
+      </div>
+    </div>
+  </section>
+
+  {months.length > 2 && (
+    <section class="alt">
+      <div class="wrap">
+        <h2>Lowest fare by month: {O.name} to {D.name}</h2>
+        <div class="bars" role="list">
+          {months.map((m) => (
+            <div class={`bar${cheapestMonth && m.month === cheapestMonth.month ? ' best' : ''}`} role="listitem">
+              <span>{shortMonth(m.month)}</span>
+              <span class="t"><i style={`width:${Math.max(8, Math.round((m.price / maxMonth) * 100))}%`}></i></span>
+              <b>{gbp(m.price)}</b>
+            </div>
+          ))}
+        </div>
+        <p class="note">Lowest price seen for each month of departure. The cheapest month is highlighted in orange.</p>
+      </div>
+    </section>
+  )}
+
+  <section>
+    <div class="wrap grid g2">
+      <div class="prose">
+        <h2>Flying to {D.name}</h2>
+        <p>{D.intro}</p>
+        <p><strong>Best time to go:</strong> {D.best}</p>
+        <p>{allNames.length ? `Airlines with fares on this route in our latest data include ${listJoin(allNames.slice(0, 6))}. ` : ''}Flights from {O.name} to {D.name} cover about {km.toLocaleString('en-GB')} km, so {km <= 1500 ? 'this is a short-haul trip that works well for a long weekend' : km <= 3500 ? 'this is a medium-haul flight — consider a week or more to make the most of it' : 'this is a long-haul flight: allow for jet lag and compare one-stop options, which can be much cheaper'}.</p>
+        <p><a href={`/flights-to/${D.slug}/`}>All flights to {D.name} from the UK →</a></p>
+      </div>
+      <div class="prose">
+        <h2>Flying from {O.name}</h2>
+        <p>{O.intro}</p>
+        <p><strong>Tip:</strong> {O.tip}</p>
+        <p><a href={`/flights-from/${O.slug}/`}>All flights from {O.name} →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <Partners dest={D} title={`Before you fly to ${D.name}`} />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose">
+      <Faq items={faq} title={`${O.name} to ${D.name} flights: FAQ`} />
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap grid g2">
+      {toSameDest.length > 0 && (
+        <div>
+          <h2>Other UK flights to {D.name}</h2>
+          <ul class="chips">{toSameDest.map((x) => <li><a href={`/flights/${x.slug}/`}>{x.origin.name} to {D.name}</a></li>)}</ul>
+        </div>
+      )}
+      {fromSameOrigin.length > 0 && (
+        <div>
+          <h2>More flights from {O.name}</h2>
+          <ul class="chips">{fromSameOrigin.map((x) => <li><a href={`/flights/${x.slug}/`}>{O.name} to {x.dest.name}</a></li>)}</ul>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

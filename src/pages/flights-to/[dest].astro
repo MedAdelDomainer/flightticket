@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import SearchForm from '../../components/SearchForm.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Partners from '../../components/Partners.astro';
+import { DESTINATIONS, ROUTES, estHours, fmtHours } from '../../data/places.js';
+import { routeData, gbp } from '../../data/helpers.js';
+import { SITE } from '../../data/site.js';
+export function getStaticPaths() { return DESTINATIONS.map((d) => ({ params: { dest: d.slug }, props: { d } })); }
+const { d } = Astro.props;
+const rs = ROUTES.filter((r) => r.dest.slug === d.slug).map((r) => ({ r, p: routeData(r.slug) }));
+const priced = rs.filter((x) => x.p.minPrice).sort((a, b) => a.p.minPrice - b.p.minPrice);
+const schema = [{ '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+  { '@type': 'ListItem', position: 2, name: 'Destinations', item: `${SITE.url}/flights-to/` },
+  { '@type': 'ListItem', position: 3, name: `Flights to ${d.name}`, item: `${SITE.url}/flights-to/${d.slug}/` }] }];
+---
+<Base title={`Cheap flights to ${d.name} from the UK${priced[0] ? ` from ${gbp(priced[0].p.minPrice)}` : ''}`} description={`Compare cheap flights to ${d.name}, ${d.country} from ${rs.map((x) => x.r.origin.name).slice(0, 4).join(', ')} and other UK airports. Best time to go, airports and travel tips.`} schema={schema}>
+  <section class="hero"><div class="wrap">
+    <Crumbs items={[['Home', '/'], ['Destinations', '/flights-to/'], [d.name]]} />
+    <h1>Cheap flights to {d.name}</h1>
+    <p class="lead">{d.intro}</p>
+    <SearchForm origin="LON" dest={d.code} />
+  </div></section>
+  <section><div class="wrap">
+    <h2>Flights to {d.name} from UK airports</h2>
+    <div class="grid g4">
+      {rs.map(({ r, p }) => (
+        <a class="card link" href={`/flights/${r.slug}/`}>
+          <h3>From {r.origin.name}</h3>
+          <p class="note">About {fmtHours(estHours(r.km))} · {r.km.toLocaleString('en-GB')} km</p>
+          {p.minPrice ? <div>from <span class="price">{gbp(p.minPrice)}</span></div> : <div>See fares →</div>}
+        </a>
+      ))}
+    </div>
+  </div></section>
+  <section class="alt"><div class="wrap">
+    <table class="facts"><tbody>
+      <tr><th scope="row">Country</th><td>{d.country} ({d.region})</td></tr>
+      <tr><th scope="row">{d.airports.length > 1 ? 'Airports' : 'Airport'}</th><td>{d.airports.map(([n, c]) => `${n} (${c})`).join(', ')}</td></tr>
+      <tr><th scope="row">Best time to go</th><td>{d.best}</td></tr>
+      <tr><th scope="row">Time difference</th><td>{d.tz}</td></tr>
+      <tr><th scope="row">Currency</th><td>{d.currency}</td></tr>
+      <tr><th scope="row">Entry requirements</th><td>Check the latest <a href={`https://www.gov.uk/foreign-travel-advice`} rel="noopener">GOV.UK foreign travel advice</a> before you book.</td></tr>
+    </tbody></table>
+  </div></section>
+  <section><div class="wrap"><Partners dest={d} title={`Plan your trip to ${d.name}`} /></div></section>
+</Base>

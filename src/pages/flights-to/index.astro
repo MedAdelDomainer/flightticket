@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { DESTINATIONS } from '../../data/places.js';
+---
+<Base title="Flight destinations from the UK" description="Cheap flights from the UK to Spain, Portugal, the Canary Islands, Türkiye, Dubai, New York, Orlando, Bangkok and more popular destinations.">
+  <section class="hero"><div class="wrap">
+    <Crumbs items={[['Home', '/'], ['Destinations']]} />
+    <h1>Popular destinations from the UK</h1>
+    <p class="lead">From short city breaks to winter sun and long-haul adventures: choose a destination to compare flights from every UK airport we cover.</p>
+  </div></section>
+  <section><div class="wrap grid g4">
+    {DESTINATIONS.map((d) => <a class="card link" href={`/flights-to/${d.slug}/`}><h3>{d.name}</h3><p class="note">{d.region}, {d.country}</p></a>)}
+  </div></section>
+</Base>

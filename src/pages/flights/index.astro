@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import SearchForm from '../../components/SearchForm.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { ORIGINS, ROUTES } from '../../data/places.js';
+import { routeData, gbp } from '../../data/helpers.js';
+import { SITE } from '../../data/site.js';
+const schema = [{ '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+  { '@type': 'ListItem', position: 2, name: 'Flights', item: `${SITE.url}/flights/` }] }];
+---
+<Base title="Cheap flights from the UK: all routes" description="Compare cheap flights from London, Manchester, Birmingham, Edinburgh, Glasgow, Bristol, Newcastle and Liverpool to Spain, Portugal, Dubai, New York and more." schema={schema}>
+  <section class="hero"><div class="wrap">
+    <Crumbs items={[['Home', '/'], ['Flights']]} />
+    <h1>Cheap flights from the UK</h1>
+    <p class="lead">Choose your route to see recent fares, the cheapest months, direct airlines and practical tips — or search any dates below.</p>
+    <SearchForm />
+  </div></section>
+  {ORIGINS.map((o, i) => {
+    const rs = ROUTES.filter((r) => r.origin.slug === o.slug);
+    return (
+      <section class={i % 2 ? 'alt' : ''}><div class="wrap">
+        <h2>Flights from <a href={`/flights-from/${o.slug}/`}>{o.name}</a></h2>
+        <div class="grid g4">
+          {rs.map((r) => { const d = routeData(r.slug); return (
+            <a class="card link" href={`/flights/${r.slug}/`}>
+              <strong>{o.name} → {r.dest.name}</strong><br />
+              <span class="note">{r.dest.country}</span>
+              {d.minPrice && <div>from <span class="price">{gbp(d.minPrice)}</span></div>}
+            </a>); })}
+        </div>
+      </div></section>
+    );
+  })}
+</Base>

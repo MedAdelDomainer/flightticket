@@ -1,0 +1,53 @@
+---
+import { ORIGINS, DESTINATIONS } from '../data/places.js';
+import { SITE, defaultDates } from '../data/site.js';
+interface Props { origin?: string; dest?: string; }
+const { origin = 'LON', dest = 'ALC' } = Astro.props;
+const [d1, d2] = defaultDates();
+const today = new Date().toISOString().slice(0, 10);
+const base = SITE.WL_LIVE ? `${SITE.wlBase}/?flightSearch=` : 'https://www.aviasales.com/search/';
+const suffix = SITE.WL_LIVE ? '' : `?marker=${SITE.marker}`;
+---
+<form class="search" data-base={base} data-suffix={suffix} action={base} method="get" role="search" aria-label="Search flights">
+  <div>
+    <label for="sf-from">From</label>
+    <select id="sf-from" name="from">
+      {ORIGINS.map((o) => <option value={o.code} selected={o.code === origin}>{o.name}{o.code === 'LON' ? ' (all airports)' : ''}</option>)}
+    </select>
+  </div>
+  <div>
+    <label for="sf-to">To</label>
+    <select id="sf-to" name="to">
+      {DESTINATIONS.map((d) => <option value={d.code} selected={d.code === dest}>{d.name}</option>)}
+    </select>
+  </div>
+  <div>
+    <label for="sf-out">Depart</label>
+    <input id="sf-out" name="out" type="date" value={d1} min={today} required>
+  </div>
+  <div>
+    <label for="sf-ret">Return</label>
+    <input id="sf-ret" name="ret" type="date" value={d2} min={today}>
+  </div>
+  <div>
+    <label for="sf-pax">Adults</label>
+    <select id="sf-pax" name="pax">
+      {[1, 2, 3, 4, 5, 6].map((n) => <option value={n}>{n}</option>)}
+    </select>
+  </div>
+  <button class="btn" type="submit">Search flights</button>
+  <p class="search-note">Leave the return date empty for a one-way ticket. You can change airports and dates on the results page.</p>
+</form>
+<script is:inline>
+  document.querySelectorAll('form.search').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var dm = function (v) { var p = v.split('-'); return p[2] + p[1]; };
+      var out = f.querySelector('[name=out]').value, ret = f.querySelector('[name=ret]').value;
+      if (!out) return;
+      if (ret && ret < out) ret = '';
+      var params = f.querySelector('[name=from]').value + dm(out) + f.querySelector('[name=to]').value + (ret ? dm(ret) : '') + f.querySelector('[name=pax]').value;
+      window.location.href = f.dataset.base + params + f.dataset.suffix;
+    });
+  });
+</script>

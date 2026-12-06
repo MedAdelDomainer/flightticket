@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import SearchForm from '../../components/SearchForm.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { ORIGINS, ROUTES, estHours, fmtHours } from '../../data/places.js';
+import { routeData, gbp } from '../../data/helpers.js';
+import { SITE } from '../../data/site.js';
+export function getStaticPaths() { return ORIGINS.map((o) => ({ params: { origin: o.slug }, props: { o } })); }
+const { o } = Astro.props;
+const rs = ROUTES.filter((r) => r.origin.slug === o.slug).map((r) => ({ r, d: routeData(r.slug) }));
+const priced = rs.filter((x) => x.d.minPrice).sort((a, b) => a.d.minPrice - b.d.minPrice);
+const schema = [{ '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+  { '@type': 'ListItem', position: 2, name: 'From UK airports', item: `${SITE.url}/flights-from/` },
+  { '@type': 'ListItem', position: 3, name: `Flights from ${o.name}`, item: `${SITE.url}/flights-from/${o.slug}/` }] }];
+---
+<Base title={`Cheap flights from ${o.name}${priced[0] ? ` from ${gbp(priced[0].d.minPrice)}` : ''}`} description={`Compare cheap flights from ${o.name} (${o.code}) to ${rs.slice(0, 4).map((x) => x.r.dest.name).join(', ')} and more. Recent fares, airports and money-saving tips.`} schema={schema}>
+  <section class="hero"><div class="wrap">
+    <Crumbs items={[['Home', '/'], ['From UK airports', '/flights-from/'], [o.name]]} />
+    <h1>Cheap flights from {o.name}</h1>
+    <p class="lead">{o.intro}</p>
+    <SearchForm origin={o.code} dest={rs[0].r.dest.code} />
+  </div></section>
+  <section><div class="wrap">
+    <h2>Popular routes from {o.name}</h2>
+    <div class="grid g4">
+      {rs.map(({ r, d }) => (
+        <a class="card link" href={`/flights/${r.slug}/`}>
+          <h3>{r.dest.name}</h3>
+          <p class="note">{r.dest.country} · about {fmtHours(estHours(r.km))}</p>
+          {d.minPrice ? <div>from <span class="price">{gbp(d.minPrice)}</span></div> : <div>See fares →</div>}
+        </a>
+      ))}
+    </div>
+  </div></section>
+  <section class="alt"><div class="wrap prose">
+    <h2>{o.airports.length > 1 ? `${o.name} airports` : `About ${o.airports[0][0]}`}</h2>
+    <ul>{o.airports.map(([n, c]) => <li><strong>{n}</strong> ({c})</li>)}</ul>
+    <p><strong>Money-saving tip:</strong> {o.tip}</p>
+    {o.code === 'LON' && <p><a href="/guides/london-airports-compared/">Which London airport is best? Read our comparison →</a></p>}
+  </div></section>
+</Base>

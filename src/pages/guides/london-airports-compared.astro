@@ -1,0 +1,34 @@
+---
+import Guide from '../../layouts/Guide.astro';
+const faq = [
+  { q: 'Which London airport is the cheapest to fly from?', a: 'For European flights, Stansted and Luton often have the lowest fares because they are major low-cost bases, followed by Gatwick. Heathrow is usually the most expensive for short-haul but has the widest long-haul choice. Searching all London airports at once is the easiest way to find the cheapest option.' },
+  { q: 'Which London airport is closest to central London?', a: 'London City Airport, in the Docklands, is the closest to central London and is linked by the DLR. Heathrow is the closest of the large airports and is served by the Elizabeth line, the Piccadilly line and the Heathrow Express.' },
+];
+---
+<Guide slug="london-airports-compared" title="London airports compared: Heathrow, Gatwick, Stansted, Luton, City, Southend" h1="London airports compared" description="Which London airport should you fly from? Compare Heathrow, Gatwick, Stansted, Luton, London City and Southend: airlines, transport links and when each is cheapest." lead="London has six airports. Choosing the right one can save you money — or cost you more in time and transport than you saved on the ticket." faq={faq}>
+  <h2>Heathrow (LHR)</h2>
+  <p>The UK’s biggest airport, west of London, and the hub of British Airways and Virgin Atlantic. It has the widest choice of long-haul flights. Transport: Elizabeth line, Piccadilly line and Heathrow Express to Paddington. Best for: long-haul, business travel and connections.</p>
+
+  <h2>Gatwick (LGW)</h2>
+  <p>London’s second airport, south of the capital, with a mix of easyJet, British Airways, TUI and long-haul leisure routes. Transport: Gatwick Express to Victoria, Southern and Thameslink trains. Best for: holidays and travellers from south London and Sussex.</p>
+
+  <h2>Stansted (STN)</h2>
+  <p>North-east of London in Essex and the largest base of Ryanair, with a huge choice of European destinations. Transport: Stansted Express to Liverpool Street. Best for: cheap European flights and travellers from east London, Essex and Cambridge.</p>
+
+  <h2>Luton (LTN)</h2>
+  <p>North of London in Bedfordshire, a key airport for easyJet and Wizz Air. Transport: trains to Luton Airport Parkway, then the DART shuttle to the terminal. Best for: budget flights and travellers from north London and the Home Counties.</p>
+
+  <h2>London City (LCY)</h2>
+  <p>A small airport in the Docklands, close to Canary Wharf and the City, with short check-in times and mainly European business routes. Transport: DLR. Best for: business trips and quick city breaks when time matters more than price.</p>
+
+  <h2>Southend (SEN)</h2>
+  <p>A small airport in Essex with a railway station next to the terminal and trains to Liverpool Street. Its route network is limited, but it can be a quick and easy option when a flight suits your dates.</p>
+
+  <h2>How to choose</h2>
+  <ul>
+    <li>Search “London (all airports)” to see every option side by side.</li>
+    <li>Add the cost of the train or parking to the fare: an early departure from a far-away airport may need a taxi or a hotel.</li>
+    <li>Check where you land on the way back if you leave your car at the airport.</li>
+  </ul>
+  <p><a class="btn" href="/flights-from/london/">See cheap flights from London</a></p>
+</Guide>

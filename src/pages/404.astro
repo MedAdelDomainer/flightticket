@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import SearchForm from '../components/SearchForm.astro';
+---
+<Base title="Page not found" description="This page could not be found." noindex>
+  <section class="hero"><div class="wrap">
+    <h1>Page not found</h1>
+    <p class="lead">The page you are looking for has moved or does not exist. Search for flights below or browse <a href="/flights/" style="color:#fff">all routes</a>.</p>
+    <SearchForm />
+  </div></section>
+</Base>

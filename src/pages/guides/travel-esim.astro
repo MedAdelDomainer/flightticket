@@ -1,0 +1,31 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { PARTNERS } from '../../data/site.js';
+const faq = [
+  { q: 'Does my phone support eSIM?', a: 'Most recent iPhones, Google Pixel and Samsung Galaxy models support eSIM. Your phone must also be unlocked, which you can check with your network or in your phone settings.' },
+  { q: 'Can I keep my UK number with a travel eSIM?', a: 'Yes. On a dual-SIM phone you keep your normal SIM active for calls and texts while the travel eSIM provides mobile data. Turn off data roaming on your UK line to avoid charges.' },
+  { q: 'Is roaming in Europe still free for UK customers?', a: 'Not always. Since Brexit, UK networks are no longer required to offer free roaming in the EU, and many charge a daily fee. Check your own network’s current terms before you travel.' },
+];
+---
+<Guide slug="travel-esim" title="Travel eSIM guide: avoid roaming charges abroad" h1="Travel eSIM guide" description="How a travel eSIM works, which phones support it and how UK travellers can use one to avoid roaming charges in Europe, the USA, Dubai and Asia." lead="A travel eSIM gives you local mobile data as soon as you land, without swapping SIM cards or paying daily roaming fees." faq={faq}>
+  <h2>What is a travel eSIM?</h2>
+  <p>An eSIM is a digital SIM built into your phone. A travel eSIM is a prepaid data plan for a country or region that you install by scanning a QR code or through an app. It works alongside your normal SIM, so you keep your UK number for calls and texts.</p>
+
+  <h2>Why use one?</h2>
+  <ul>
+    <li><strong>Lower costs:</strong> prepaid data abroad is often cheaper than your network’s roaming add-ons, especially outside Europe.</li>
+    <li><strong>Connected on arrival:</strong> maps, taxis and messages work as soon as you land.</li>
+    <li><strong>No surprises:</strong> you pay upfront for a fixed amount of data.</li>
+  </ul>
+
+  <h2>How to set it up</h2>
+  <ol>
+    <li>Check that your phone supports eSIM and is unlocked.</li>
+    <li>Buy a plan for your destination before you travel and install it while you have Wi-Fi.</li>
+    <li>When you land, switch mobile data to the travel eSIM and turn off data roaming on your UK line.</li>
+  </ol>
+  <div class="callout">
+    <p><strong>Ready to travel?</strong> Airalo offers eSIM data plans for more than 200 countries and regions.</p>
+    <p><a class="btn" href={PARTNERS.airalo.url} rel="sponsored nofollow noopener" target="_blank">Find an eSIM with Airalo</a></p>
+  </div>
+</Guide>

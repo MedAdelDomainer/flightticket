@@ -1,0 +1,24 @@
+---
+import { PARTNERS } from '../data/site.js';
+interface Props { dest?: any; title?: string; }
+const { dest, title = 'Make the most of your trip' } = Astro.props;
+const city = dest ? dest.name : 'your destination';
+const items = [
+  { p: PARTNERS.airhelp, h: 'Flight delayed or cancelled?', t: 'If your flight from the UK arrives three hours late or more, you may be owed up to £520 per passenger under UK261. AirHelp checks your claim and handles it for you.', c: 'Check your compensation' },
+  { p: PARTNERS.airalo, h: 'Stay connected abroad', t: `Avoid roaming charges with a travel eSIM for ${city}: install it before you fly and get mobile data as soon as you land.`, c: 'Find an eSIM' },
+  { p: PARTNERS.welcomepickups, h: 'Airport transfer', t: `Book a fixed-price private transfer from the airport to your hotel in ${city}, with a driver waiting at arrivals.`, c: 'Book a transfer' },
+];
+if (!dest || dest.carHire) items.push({ p: PARTNERS.autoeurope, h: 'Car hire', t: `Compare car rental at the airport${dest ? ' in ' + dest.name : ''} from major suppliers, with clear inclusions before you pay.`, c: 'Compare car hire' });
+items.push({ p: PARTNERS.tiqets, h: 'Tickets and attractions', t: `Skip-the-line tickets for museums and attractions${dest ? ' in ' + dest.name : ''}, with instant mobile tickets.`, c: 'See attractions' });
+---
+<h2>{title}</h2>
+<div class="partners">
+  {items.map((i) => (
+    <div class="partner">
+      <strong>{i.h}</strong>
+      <p>{i.t}</p>
+      <a href={i.p.url} rel="sponsored nofollow noopener" target="_blank">{i.c} with {i.p.name} →</a>
+    </div>
+  ))}
+</div>
+<p class="note">Partner links: we may earn a commission if you book, at no extra cost to you. <a href="/affiliate-disclosure/">Learn more</a>.</p>

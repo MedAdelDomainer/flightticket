@@ -1,0 +1,6 @@
+---
+interface Props { items: { q: string; a: string }[]; title?: string; }
+const { items, title = 'Frequently asked questions' } = Astro.props;
+---
+<h2>{title}</h2>
+{items.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}

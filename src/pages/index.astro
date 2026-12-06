@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import SearchForm from '../components/SearchForm.astro';
+import Faq from '../components/Faq.astro';
+import Partners from '../components/Partners.astro';
+import { ORIGINS, DESTINATIONS, ROUTES } from '../data/places.js';
+import { routeData, gbp, updated } from '../data/helpers.js';
+
+const priced = ROUTES.map((r) => ({ r, d: routeData(r.slug) })).filter((x) => x.d.minPrice).sort((a, b) => a.d.minPrice - b.d.minPrice);
+const featured = priced.length >= 8 ? priced.slice(0, 8) : ROUTES.filter((r) => r.origin.slug === 'london').slice(0, 8).map((r) => ({ r, d: routeData(r.slug) }));
+const faq = [
+  { q: 'Does FlightTicket.co.uk sell flight tickets?', a: 'No. FlightTicket.co.uk is a flight comparison site. We search hundreds of airlines and online travel agents, show you the fares available, and send you to the provider of your choice to book and pay. Your contract is with that airline or agent.' },
+  { q: 'Are the prices on this site accurate?', a: 'The fares shown on our route pages are the lowest prices found by travellers in recent days and are refreshed every day. Airline prices change constantly, so the final price is always the one confirmed by the booking provider after you search.' },
+  { q: 'Which UK airport is cheapest to fly from?', a: 'It depends on the route. For London, searching all airports together usually finds the lowest fare, often from Stansted, Luton or Gatwick. Outside London, compare nearby airports such as Manchester and Liverpool, or Glasgow and Edinburgh.' },
+  { q: 'When should I book to get a cheap flight?', a: 'For short-haul flights, booking one to three months ahead usually gives a good choice of cheap fares; for long-haul and school-holiday travel, earlier is better. Flexible dates matter more than the day you book: compare the whole month before choosing.' },
+  { q: 'What can I do if my flight is delayed?', a: 'If your flight departs from a UK airport and arrives at least three hours late for reasons within the airline’s control, you may be entitled to £220 to £520 per passenger under UK261. See our flight delay compensation guide.' },
+];
+const schema = [{ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="FlightTicket.co.uk — Compare cheap flight tickets from the UK" description="Compare cheap flight tickets from London, Manchester, Birmingham, Edinburgh and every major UK airport. Search hundreds of airlines and travel agents and book the best fare directly." schema={schema}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Cheap flight tickets from the UK</h1>
+      <p class="lead">Compare fares from hundreds of airlines and travel agents in one search, then book directly with the provider that suits you. No booking fees from us.</p>
+      <SearchForm />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>{priced.length >= 8 ? 'Cheapest flights found right now' : 'Popular flights from London'}</h2>
+      <div class="grid g4">
+        {featured.map(({ r, d }) => (
+          <a class="card link" href={`/flights/${r.slug}/`}>
+            <strong>{r.origin.name} → {r.dest.name}</strong><br />
+            <span class="note">{r.dest.country}</span>
+            {d.minPrice ? <div>from <span class="price">{gbp(d.minPrice)}</span></div> : <div>See fares →</div>}
+          </a>
+        ))}
+      </div>
+      {updated && <p class="note">Lowest fares found by travellers in recent days, updated {updated}. Prices can change at any time.</p>}
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap grid g2">
+      <div>
+        <h2>Flights from your airport</h2>
+        <ul class="chips">{ORIGINS.map((o) => <li><a href={`/flights-from/${o.slug}/`}>Flights from {o.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Popular destinations</h2>
+        <ul class="chips">{DESTINATIONS.map((d) => <li><a href={`/flights-to/${d.slug}/`}>{d.name}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How to find a cheap flight ticket</h2>
+      <div class="grid g3">
+        <div class="card"><h3>1. Be flexible with dates</h3><p>Fares can vary a lot from one day to the next. Our route pages show the cheapest months and dates found recently, so you can plan around them.</p></div>
+        <div class="card"><h3>2. Compare nearby airports</h3><p>London has six airports, and many regions have two within reach. Searching them together often uncovers a much lower fare.</p></div>
+        <div class="card"><h3>3. Check the full price</h3><p>Budget fares may not include a cabin bag or a checked bag. Compare the final price with luggage on the provider’s site before you pay.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Travel guides</h2>
+      <div class="grid g4">
+        <a class="card link" href="/guides/flight-delay-compensation-uk261/"><h3>Flight delay compensation</h3><p class="note">Your UK261 rights: up to £520 per passenger.</p></a>
+        <a class="card link" href="/guides/when-to-book-cheap-flights/"><h3>When to book flights</h3><p class="note">Practical rules to pay less for your ticket.</p></a>
+        <a class="card link" href="/guides/london-airports-compared/"><h3>London airports compared</h3><p class="note">Heathrow, Gatwick, Stansted, Luton, City and Southend.</p></a>
+        <a class="card link" href="/guides/travel-esim/"><h3>Travel eSIM guide</h3><p class="note">Avoid roaming charges abroad.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap"><Partners /></div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap prose"><Faq items={faq} /></div>
+  </section>
+</Base>

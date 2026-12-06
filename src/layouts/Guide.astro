@@ -1,0 +1,25 @@
+---
+import Base from './Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { SITE } from '../data/site.js';
+interface Props { title: string; h1: string; description: string; slug: string; lead: string; faq?: { q: string; a: string }[]; }
+const { title, h1, description, slug, lead, faq = [] } = Astro.props;
+const url = `${SITE.url}/guides/${slug}/`;
+const schema: object[] = [
+  { '@type': 'Article', headline: h1, description, inLanguage: 'en-GB', mainEntityOfPage: url, author: { '@id': `${SITE.url}/#org` }, publisher: { '@id': `${SITE.url}/#org` }, dateModified: new Date().toISOString().slice(0, 10) },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Travel guides', item: `${SITE.url}/guides/` },
+    { '@type': 'ListItem', position: 3, name: h1, item: url }] },
+];
+if (faq.length) schema.push({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base title={title} description={description} schema={schema} ogType="article">
+  <section class="hero"><div class="wrap">
+    <Crumbs items={[['Home', '/'], ['Travel guides', '/guides/'], [h1]]} />
+    <h1>{h1}</h1>
+    <p class="lead">{lead}</p>
+  </div></section>
+  <section><div class="wrap prose"><slot /></div></section>
+  {faq.length > 0 && <section class="alt"><div class="wrap prose"><h2>FAQ</h2>{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></section>}
+</Base>
