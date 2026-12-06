@@ -29,7 +29,7 @@ const mainLink = data.deals[0]
 const isLondon = O.code === 'LON';
 
 const title = `Cheap flights from ${O.name} to ${D.name}${data.minPrice ? ` from ${gbp(data.minPrice)}` : ''}`;
-const description = `Compare cheap flights from ${O.name} to ${D.name} (${O.code}–${D.code}).${data.minPrice ? ` Fares found from ${gbp(data.minPrice)}.` : ''} Flight time ${flightTime}${directNames.length ? `, direct with ${listJoin(directNames.slice(0, 3))}` : ''}. Find the cheapest dates and book with the best provider.`;
+const description = `Compare cheap flights from ${O.name} to ${D.name} (${O.code}–${D.code}).${data.minPrice ? ` Fares found from ${gbp(data.minPrice)}.` : ''} Flight time ${flightTime}${directNames.length ? ', non-stop options available' : ''}. Find the cheapest dates and book with the best provider.`;
 
 const faq = [
   {
@@ -41,7 +41,7 @@ const faq = [
   {
     q: `Are there direct flights from ${O.name} to ${D.name}?`,
     a: directNames.length
-      ? `Yes. Recent searches found direct flights operated by ${listJoin(directNames)}. Schedules can be seasonal, so check the dates you need in the search.`
+      ? `Yes. Recent searches found non-stop fares sold by ${listJoin(directNames)}. Some of these may be codeshares operated by a partner airline, and schedules can be seasonal, so check the dates you need in the search.`
       : `Our latest price data did not include direct fares on this route, so you may need a connection, or direct flights may only run in some seasons. Run a search for your dates to see every option available.`,
   },
   {
@@ -94,7 +94,7 @@ const toSameDest = ROUTES.filter((x) => x.dest.slug === D.slug && x.slug !== r.s
             <tr><th scope="row">Flight time</th><td>{data.directMinutes ? `${flightTime} direct` : `${flightTime} direct (estimate)`}</td></tr>
             <tr><th scope="row">Departure {O.airports.length > 1 ? 'airports' : 'airport'}</th><td>{O.airports.map(([n, c]) => `${n} (${c})`).join(', ')}</td></tr>
             <tr><th scope="row">Arrival {D.airports.length > 1 ? 'airports' : 'airport'}</th><td>{D.airports.map(([n, c]) => `${n} (${c})`).join(', ')}</td></tr>
-            <tr><th scope="row">Direct airlines</th><td>{directNames.length ? directNames.join(', ') : 'Not found in our latest data — connections available'}</td></tr>
+            <tr><th scope="row">Non-stop fares sold by</th><td>{directNames.length ? `${directNames.join(', ')} (may include codeshares)` : 'Not found in our latest data — connections available'}</td></tr>
             {cheapestMonth && <tr><th scope="row">Cheapest month seen</th><td>{monthName(cheapestMonth.month)}, from {gbp(cheapestMonth.price)}</td></tr>}
             <tr><th scope="row">Time difference</th><td>{D.tz}</td></tr>
             <tr><th scope="row">Currency</th><td>{D.currency}</td></tr>
