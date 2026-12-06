@@ -11,7 +11,7 @@ export const SITE = {
   cfBeaconToken: '9837cb804d6d4f3cbe8d99006ea361f1',
   // White Label (Aviasales) on search.flightticket.co.uk.
   // Set WL_LIVE to true once the White Label is created and its CNAME is active.
-  WL_LIVE: false,
+  WL_LIVE: true,
   wlBase: 'https://search.flightticket.co.uk',
 };
 
