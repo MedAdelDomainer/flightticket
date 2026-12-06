@@ -69,7 +69,7 @@ async function main() {
           .sort((a, b) => a.month.localeCompare(b.month)).slice(0, 12)
       : [];
     const deals = Array.isArray(cheapest) ? cheapest.map(slim).filter((t) => t.departure_at).slice(0, 8) : [];
-    const directList = Array.isArray(direct) ? direct : [];
+    const directList = Array.isArray(direct) ? direct.filter((t) => t.transfers === 0) : [];
     const directAirlines = [...new Set(directList.map((t) => t.airline).filter(Boolean))];
     const allAirlines = [...new Set([...deals, ...months].map((t) => t.airline).filter(Boolean))];
     const durations = directList.map((t) => t.duration_to).filter(Boolean).sort((a, b) => a - b);
