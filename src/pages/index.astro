@@ -34,7 +34,7 @@ const schema = [{ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Qu
           <a class="card link" href={`/flights/${r.slug}/`}>
             <strong>{r.origin.name} → {r.dest.name}</strong><br />
             <span class="note">{r.dest.country}</span>
-            {d.minPrice ? <div>from <span class="price">{gbp(d.minPrice)}</span></div> : <div>See fares →</div>}
+            {d.minPrice ? <div>{d.minType === 'one-way' ? 'One way from ' : 'From '}<span class="price">{gbp(d.minPrice)}</span></div> : <div>See fares →</div>}
           </a>
         ))}
       </div>

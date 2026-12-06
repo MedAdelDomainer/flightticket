@@ -26,7 +26,7 @@ const schema = [{ '@type': 'BreadcrumbList', itemListElement: [
             <a class="card link" href={`/flights/${r.slug}/`}>
               <strong>{o.name} → {r.dest.name}</strong><br />
               <span class="note">{r.dest.country}</span>
-              {d.minPrice && <div>from <span class="price">{gbp(d.minPrice)}</span></div>}
+              {d.minPrice && <div>{d.minType === 'one-way' ? 'One way from ' : 'From '}<span class="price">{gbp(d.minPrice)}</span></div>}
             </a>); })}
         </div>
       </div></section>

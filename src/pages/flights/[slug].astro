@@ -29,7 +29,7 @@ const mainLink = data.deals[0]
 const isLondon = O.code === 'LON';
 
 const title = `Cheap flights from ${O.name} to ${D.name}${data.minPrice ? ` from ${gbp(data.minPrice)}` : ''}`;
-const description = `Compare cheap flights from ${O.name} to ${D.name} (${O.code}–${D.code}).${data.minPrice ? ` Fares found from ${gbp(data.minPrice)}.` : ''} Flight time ${flightTime}${directNames.length ? ', non-stop options available' : ''}. Find the cheapest dates and book with the best provider.`;
+const description = `Compare cheap flights from ${O.name} to ${D.name} (${O.code}–${D.code}).${data.minPrice ? ` ${data.minType === 'one-way' ? 'One-way fares' : 'Fares'} found from ${gbp(data.minPrice)}.` : ''} Flight time ${flightTime}${directNames.length ? ', non-stop options available' : ''}. Find the cheapest dates and book with the best provider.`;
 
 const faq = [
   {
@@ -47,7 +47,7 @@ const faq = [
   {
     q: `What is the cheapest month to fly from ${O.name} to ${D.name}?`,
     a: cheapestMonth
-      ? `Based on prices found by travellers in recent days, ${monthName(cheapestMonth.month)} currently has the lowest fare we have seen, from ${gbp(cheapestMonth.price)}. Prices change daily, so compare several dates before booking.`
+      ? `Based on prices found by travellers in recent days, ${monthName(cheapestMonth.month)} currently has the lowest one-way fare we have seen, from ${gbp(cheapestMonth.price)}. Prices change daily, so compare several dates before booking.`
       : `Fares are usually lowest outside school holidays and peak summer. The best season to visit ${D.name} is ${D.best.charAt(0).toLowerCase() + D.best.slice(1)}`,
   },
   {
@@ -78,7 +78,7 @@ const toSameDest = ROUTES.filter((x) => x.dest.slug === D.slug && x.slug !== r.s
       <Crumbs items={[['Home', '/'], ['Flights', '/flights/'], [`${O.name} to ${D.name}`]]} />
       <h1>Cheap flights from {O.name} to {D.name}</h1>
       <p class="lead">
-        Compare fares from {O.name}{isLondon ? ' (all airports)' : ''} to {D.name}, {D.country}{data.minPrice ? <> — recently found from <strong>{gbp(data.minPrice)}</strong></> : null}. We search hundreds of airlines and travel agents so you can book the cheapest ticket directly with the provider.
+        Compare fares from {O.name}{isLondon ? ' (all airports)' : ''} to {D.name}, {D.country}{data.minPrice ? <> — {data.minType === 'one-way' ? 'one-way fares' : 'fares'} recently found from <strong>{gbp(data.minPrice)}</strong></> : null}. We search hundreds of airlines and travel agents so you can book the cheapest ticket directly with the provider.
       </p>
       <SearchForm origin={O.code} dest={D.code} />
     </div>
@@ -95,7 +95,7 @@ const toSameDest = ROUTES.filter((x) => x.dest.slug === D.slug && x.slug !== r.s
             <tr><th scope="row">Departure {O.airports.length > 1 ? 'airports' : 'airport'}</th><td>{O.airports.map(([n, c]) => `${n} (${c})`).join(', ')}</td></tr>
             <tr><th scope="row">Arrival {D.airports.length > 1 ? 'airports' : 'airport'}</th><td>{D.airports.map(([n, c]) => `${n} (${c})`).join(', ')}</td></tr>
             <tr><th scope="row">Non-stop fares sold by</th><td>{directNames.length ? `${directNames.join(', ')} (may include codeshares)` : 'Not found in our latest data — connections available'}</td></tr>
-            {cheapestMonth && <tr><th scope="row">Cheapest month seen</th><td>{monthName(cheapestMonth.month)}, from {gbp(cheapestMonth.price)}</td></tr>}
+            {cheapestMonth && <tr><th scope="row">Cheapest month seen</th><td>{monthName(cheapestMonth.month)}, one way from {gbp(cheapestMonth.price)}</td></tr>}
             <tr><th scope="row">Time difference</th><td>{D.tz}</td></tr>
             <tr><th scope="row">Currency</th><td>{D.currency}</td></tr>
             <tr><th scope="row">UK261 delay compensation</th><td>{comp.amount} per passenger {comp.note}</td></tr>
@@ -134,7 +134,7 @@ const toSameDest = ROUTES.filter((x) => x.dest.slug === D.slug && x.slug !== r.s
   {months.length > 2 && (
     <section class="alt">
       <div class="wrap">
-        <h2>Lowest fare by month: {O.name} to {D.name}</h2>
+        <h2>Lowest one-way fare by month: {O.name} to {D.name}</h2>
         <div class="bars" role="list">
           {months.map((m) => (
             <div class={`bar${cheapestMonth && m.month === cheapestMonth.month ? ' best' : ''}`} role="listitem">
@@ -144,7 +144,7 @@ const toSameDest = ROUTES.filter((x) => x.dest.slug === D.slug && x.slug !== r.s
             </div>
           ))}
         </div>
-        <p class="note">Lowest price seen for each month of departure. The cheapest month is highlighted in orange.</p>
+        <p class="note">Lowest one-way price per person seen for each month of departure. The cheapest month is highlighted in orange.</p>
       </div>
     </section>
   )}

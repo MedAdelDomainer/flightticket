@@ -74,10 +74,12 @@ async function main() {
     const allAirlines = [...new Set([...deals, ...months].map((t) => t.airline).filter(Boolean))];
     const durations = directList.map((t) => t.duration_to).filter(Boolean).sort((a, b) => a - b);
 
-    const prices = [...deals, ...months].map((t) => t.price).filter(Boolean);
+    const ow = months.map((t) => t.price).filter(Boolean);
+    const rt = deals.map((t) => t.price).filter(Boolean);
     routes[r.slug] = {
       months, deals, directAirlines, airlines: allAirlines,
-      minPrice: prices.length ? Math.min(...prices) : null,
+      minPrice: ow.length ? Math.min(...ow) : rt.length ? Math.min(...rt) : null,
+      minType: ow.length ? 'one-way' : rt.length ? 'return' : null,
       directMinutes: durations.length ? durations[0] : null,
     };
     console.log(`${r.slug}: ${deals.length} deals, ${months.length} months, direct: ${directAirlines.join(',') || '-'}`);
